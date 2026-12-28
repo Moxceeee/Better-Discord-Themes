@@ -1,0 +1,318 @@
+/**
+ * @name Aurelia Prime (Tri-Collapsible Edition)
+ * @author Moxceeee
+ * @description Luxury obsidian dark mode with warm white typography, brushed gold accents, viewport-centered & pixel-aligned easy-target sidebars, and auto-fading user dock.
+ * @version 2.3.1
+ */
+
+:root {
+    /* Color Palette - Brushed Gold & Obsidian */
+    --ap-bg-obsidian: #0a0a0c;
+    --ap-bg-surface: #121216;
+    --ap-bg-elevated: #1a1a20;
+    --ap-gold-primary: #d4af37;
+    --ap-gold-bright: #f3e5ab;
+    --ap-gold-muted: rgba(212, 175, 55, 0.25);
+    --ap-gold-glow: rgba(212, 175, 55, 0.14);
+    --ap-white-text: #f8f6f0;
+    --ap-white-muted: #b8b3a6;
+
+    /* Timing Tuning */
+    --ap-close-delay: 0.3s;
+    --ap-server-open-delay: 0.12s;
+
+    /* Override Discord Core Variables */
+    --background-primary: var(--ap-bg-obsidian) !important;
+    --background-secondary: var(--ap-bg-surface) !important;
+    --background-secondary-alt: var(--ap-bg-elevated) !important;
+    --background-tertiary: #070709 !important;
+    --background-floating: var(--ap-bg-elevated) !important;
+    --channeltextarea-background: var(--ap-bg-elevated) !important;
+    --text-normal: var(--ap-white-text) !important;
+    --text-muted: var(--ap-white-muted) !important;
+    --header-primary: var(--ap-gold-bright) !important;
+    --header-secondary: var(--ap-white-muted) !important;
+    --interactive-normal: var(--ap-white-muted) !important;
+    --interactive-hover: var(--ap-gold-bright) !important;
+    --interactive-active: var(--ap-gold-primary) !important;
+    --brand-experiment: var(--ap-gold-primary) !important;
+    --brand-experiment-560: #b8962e !important;
+}
+
+/* =========================================
+ *   1. FLOATING LUXURY CARD LAYOUT
+ *   ========================================= */
+div[class*="base_"] {
+    background: var(--ap-bg-obsidian) !important;
+    padding: 6px !important;
+    gap: 8px !important;
+}
+
+div[class*="chat_"] {
+    background: var(--ap-bg-surface) !important;
+    border: 1px solid var(--ap-gold-muted) !important;
+    border-radius: 14px !important;
+    overflow: hidden !important;
+}
+
+/* =========================================
+ *   2. COLLAPSIBLE SERVER RAIL (LEFTMOST - 26PX WITH DOT INDICATOR)
+ *   ========================================= */
+div[class*="base_"] nav[class*="guilds_"] {
+    width: 26px !important;
+    min-width: 26px !important;
+    background: var(--ap-bg-elevated) !important;
+    border: 1px solid var(--ap-gold-muted) !important;
+    border-radius: 14px !important;
+    overflow: hidden !important;
+    position: relative !important;
+    transition: width 0.25s cubic-bezier(0.22, 1, 0.36, 1) var(--ap-close-delay),
+    min-width 0.25s cubic-bezier(0.22, 1, 0.36, 1) var(--ap-close-delay),
+    border-color 0.25s ease var(--ap-close-delay) !important;
+}
+
+div[class*="base_"] nav[class*="guilds_"]::after {
+    content: "";
+    position: absolute;
+    top: calc(50vh - 20px);
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--ap-gold-primary);
+    box-shadow: 0 -14px 0 var(--ap-gold-primary), 0 14px 0 var(--ap-gold-primary);
+    opacity: 0.7;
+    pointer-events: none;
+    transition: opacity 0.2s ease var(--ap-close-delay);
+}
+
+div[class*="base_"] nav[class*="guilds_"]:hover,
+div[class*="base_"] nav[class*="guilds_"]:focus-within {
+    width: 72px !important;
+    min-width: 72px !important;
+    border-color: var(--ap-gold-primary) !important;
+    box-shadow: 0 0 18px var(--ap-gold-glow) !important;
+    transition: width 0.25s cubic-bezier(0.22, 1, 0.36, 1) var(--ap-server-open-delay),
+    min-width 0.25s cubic-bezier(0.22, 1, 0.36, 1) var(--ap-server-open-delay),
+    border-color 0.2s ease 0s !important;
+}
+
+div[class*="base_"] nav[class*="guilds_"]:hover::after,
+div[class*="base_"] nav[class*="guilds_"]:focus-within::after {
+    opacity: 0;
+    transition: opacity 0.12s ease 0s;
+}
+
+div[class*="base_"] nav[class*="guilds_"] div[class*="scroller_"] {
+    opacity: 0 !important;
+    transition: opacity 0.15s ease var(--ap-close-delay) !important;
+}
+
+div[class*="base_"] nav[class*="guilds_"]:hover div[class*="scroller_"],
+div[class*="base_"] nav[class*="guilds_"]:focus-within div[class*="scroller_"] {
+    opacity: 1 !important;
+    transition: opacity 0.2s ease 0.14s !important;
+}
+
+/* =========================================
+ *   3. COLLAPSIBLE CHANNELS & DMS LIST (22PX WITH BAR INDICATOR)
+ *   ========================================= */
+div[class*="base_"] > div[class*="content_"] div[class*="sidebarList_"] {
+    width: 22px !important;
+    min-width: 22px !important;
+    background: var(--ap-bg-surface) !important;
+    border: 1px solid var(--ap-gold-muted) !important;
+    border-radius: 14px !important;
+    overflow: hidden !important;
+    position: relative !important;
+    transition: width 0.25s cubic-bezier(0.22, 1, 0.36, 1) var(--ap-close-delay),
+    min-width 0.25s cubic-bezier(0.22, 1, 0.36, 1) var(--ap-close-delay),
+    border-color 0.25s ease var(--ap-close-delay) !important;
+}
+
+div[class*="base_"] > div[class*="content_"] div[class*="sidebarList_"]::after {
+    content: "";
+    position: absolute;
+    top: calc(50vh - 27px);
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 3px;
+    height: 34px;
+    background: var(--ap-gold-primary);
+    border-radius: 2px;
+    opacity: 0.7;
+    pointer-events: none;
+    transition: opacity 0.2s ease var(--ap-close-delay);
+}
+
+div[class*="base_"] > div[class*="content_"] div[class*="sidebarList_"]:hover,
+div[class*="base_"] > div[class*="content_"] div[class*="sidebarList_"]:focus-within,
+div[class*="base_"]:has(section[class*="panels_"]:hover) > div[class*="content_"] div[class*="sidebarList_"],
+div[class*="base_"]:has(section[class*="panels_"]:focus-within) > div[class*="content_"] div[class*="sidebarList_"] {
+    width: 245px !important;
+    min-width: 245px !important;
+    border-color: var(--ap-gold-primary) !important;
+    box-shadow: 0 0 22px var(--ap-gold-glow) !important;
+    transition: width 0.25s cubic-bezier(0.22, 1, 0.36, 1) 0s,
+    min-width 0.25s cubic-bezier(0.22, 1, 0.36, 1) 0s,
+    border-color 0.25s ease 0s !important;
+}
+
+div[class*="base_"] > div[class*="content_"] div[class*="sidebarList_"]:hover::after,
+div[class*="base_"] > div[class*="content_"] div[class*="sidebarList_"]:focus-within::after,
+div[class*="base_"]:has(section[class*="panels_"]:hover) > div[class*="content_"] div[class*="sidebarList_"]::after,
+div[class*="base_"]:has(section[class*="panels_"]:focus-within) > div[class*="content_"] div[class*="sidebarList_"]::after {
+    opacity: 0;
+    transition: opacity 0.15s ease 0s;
+}
+
+div[class*="base_"] > div[class*="content_"] div[class*="sidebarList_"] > * {
+    opacity: 0 !important;
+    transition: opacity 0.15s ease var(--ap-close-delay) !important;
+}
+
+div[class*="base_"] > div[class*="content_"] div[class*="sidebarList_"]:hover > *,
+div[class*="base_"] > div[class*="content_"] div[class*="sidebarList_"]:focus-within > *,
+div[class*="base_"]:has(section[class*="panels_"]:hover) > div[class*="content_"] div[class*="sidebarList_"] > *,
+div[class*="base_"]:has(section[class*="panels_"]:focus-within) > div[class*="content_"] div[class*="sidebarList_"] > * {
+    opacity: 1 !important;
+    transition: opacity 0.2s ease 0.08s !important;
+}
+
+/* =========================================
+ *   4. COLLAPSIBLE MEMBER LIST (RIGHT SIDEBAR - 22PX)
+ *   ========================================= */
+div[class*="membersWrap_"],
+aside[class*="membersWrap_"] {
+    width: 22px !important;
+    min-width: 22px !important;
+    background: var(--ap-bg-surface) !important;
+    border-left: 1px solid var(--ap-gold-muted) !important;
+    overflow: hidden !important;
+    position: relative !important;
+    transition: width 0.25s cubic-bezier(0.22, 1, 0.36, 1) var(--ap-close-delay),
+    min-width 0.25s cubic-bezier(0.22, 1, 0.36, 1) var(--ap-close-delay),
+    border-color 0.25s ease var(--ap-close-delay) !important;
+}
+
+div[class*="membersWrap_"]::after,
+aside[class*="membersWrap_"]::after {
+    content: "";
+    position: absolute;
+    top: calc(50vh - 27px);
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 3px;
+    height: 34px;
+    background: var(--ap-gold-primary);
+    border-radius: 2px;
+    opacity: 0.7;
+    pointer-events: none;
+    transition: opacity 0.2s ease var(--ap-close-delay);
+}
+
+div[class*="membersWrap_"]:hover,
+div[class*="membersWrap_"]:focus-within,
+aside[class*="membersWrap_"]:hover,
+aside[class*="membersWrap_"]:focus-within {
+    width: 240px !important;
+    min-width: 240px !important;
+    border-color: var(--ap-gold-primary) !important;
+    box-shadow: -4px 0 20px var(--ap-gold-glow) !important;
+    transition: width 0.25s cubic-bezier(0.22, 1, 0.36, 1) 0s,
+    min-width 0.25s cubic-bezier(0.22, 1, 0.36, 1) 0s,
+    border-color 0.25s ease 0s !important;
+}
+
+div[class*="membersWrap_"]:hover::after,
+div[class*="membersWrap_"]:focus-within::after,
+aside[class*="membersWrap_"]:hover::after,
+aside[class*="membersWrap_"]:focus-within::after {
+    opacity: 0;
+    transition: opacity 0.15s ease 0s;
+}
+
+div[class*="membersWrap_"] > *,
+aside[class*="membersWrap_"] > * {
+    opacity: 0 !important;
+    transition: opacity 0.15s ease var(--ap-close-delay) !important;
+}
+
+div[class*="membersWrap_"]:hover > *,
+div[class*="membersWrap_"]:focus-within > *,
+aside[class*="membersWrap_"]:hover > *,
+aside[class*="membersWrap_"]:focus-within > * {
+    opacity: 1 !important;
+    transition: opacity 0.2s ease 0.08s !important;
+}
+
+/* =========================================
+ *   5. NATIVE USER DOCK STYLING (AUTO-FADE WHEN COLLAPSED)
+ *   ========================================= */
+section[class*="panels_"] {
+    background: var(--ap-bg-elevated) !important;
+    border: 1px solid var(--ap-gold-muted) !important;
+    border-radius: 14px !important;
+    transition: border-color 0.25s ease var(--ap-close-delay) !important;
+}
+
+section[class*="panels_"] > * {
+    opacity: 0 !important;
+    transition: opacity 0.15s ease var(--ap-close-delay) !important;
+}
+
+div[class*="base_"]:has(div[class*="sidebarList_"]:hover) section[class*="panels_"],
+div[class*="base_"]:has(div[class*="sidebarList_"]:focus-within) section[class*="panels_"],
+section[class*="panels_"]:hover,
+section[class*="panels_"]:focus-within {
+    border-color: var(--ap-gold-primary) !important;
+    transition: border-color 0.25s ease 0s !important;
+}
+
+div[class*="base_"]:has(div[class*="sidebarList_"]:hover) section[class*="panels_"] > *,
+div[class*="base_"]:has(div[class*="sidebarList_"]:focus-within) section[class*="panels_"] > *,
+section[class*="panels_"]:hover > *,
+section[class*="panels_"]:focus-within > * {
+    opacity: 1 !important;
+    transition: opacity 0.2s ease 0.08s !important;
+}
+
+/* =========================================
+ *   6. BRUSHED GOLD ACCENTS, BUTTONS & CHAT STYLING
+ *   ========================================= */
+div[class*="modeSelected_"] div[class*="link_"],
+div[class*="selected_"][class*="channel_"] {
+    background: linear-gradient(90deg, var(--ap-gold-glow), transparent) !important;
+    border-left: 2px solid var(--ap-gold-primary) !important;
+}
+
+div[class*="modeSelected_"] div[class*="name_"] {
+    color: var(--ap-gold-bright) !important;
+    font-weight: 600 !important;
+}
+
+form[class*="form_"] div[class*="channelTextArea_"] {
+    background: var(--ap-bg-elevated) !important;
+    border: 1px solid var(--ap-gold-muted) !important;
+    border-radius: 12px !important;
+}
+
+form[class*="form_"] div[class*="channelTextArea_"]:focus-within {
+    border-color: var(--ap-gold-primary) !important;
+    box-shadow: 0 0 12px var(--ap-gold-glow) !important;
+}
+
+::-webkit-scrollbar {
+    width: 6px !important;
+    height: 6px !important;
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--ap-gold-muted) !important;
+    border-radius: 99px !important;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--ap-gold-primary) !important;
+}
